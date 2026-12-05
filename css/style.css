@@ -623,3 +623,14 @@ body [class~="focus-within:shadow-card-hover"]:focus-within {
 :root[data-theme="light"] .hero-banner-light[hidden] {
   display: block;
 }
+
+/* =========================================================
+   17. ІКОНКА СВІТЛОЇ ТЕМИ (inline SVG сонця в [data-theme-value="light"])
+   fa-sun (regular і solid) на 14px читалась як шестерня — промені зливались з колом.
+   SVG: суцільне коло + 8 тонких променів з проміжком; колір — currentColor кнопки
+   ========================================================= */
+.theme-icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}

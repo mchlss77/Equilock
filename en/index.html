@@ -42,10 +42,10 @@
     <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
 
     <!-- Власні стилі -->
-    <link rel="stylesheet" href="../css/style.css?v=20261205">
+    <link rel="stylesheet" href="../css/style.css?v=20261205b">
     <!-- Tailwind CSS, зібраний локально з tailwind.config.js (замість Play CDN). Підключений після style.css —
          у тому ж порядку, в якому Play CDN вставляв свої стилі -->
-    <link rel="stylesheet" href="../css/tailwind.css?v=20261205">
+    <link rel="stylesheet" href="../css/tailwind.css?v=20261205b">
 
     <!-- Мінімальний JS для шапки: кнопка мобільного меню (defer — після розбору HTML) -->
     <script src="../js/header.js" defer></script>
@@ -264,7 +264,7 @@
                 </div>
                 <!-- Перемикач теми: кнопки з aria-pressed, логіка — js/theme.js -->
                 <div class="flex border p-0.5 rounded-ui border-line" role="group" aria-label="Color theme" data-theme-switch>
-                  <button class="inline-flex items-center justify-center h-10 w-9 text-sm text-muted rounded-md transition-colors duration-200 hover:text-ink aria-pressed:bg-elevated aria-pressed:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="button" data-theme-value="light" aria-pressed="false" aria-label="Light theme"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+                  <button class="inline-flex items-center justify-center h-10 w-9 text-sm text-muted rounded-md transition-colors duration-200 hover:text-ink aria-pressed:bg-elevated aria-pressed:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="button" data-theme-value="light" aria-pressed="false" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
                   <button class="inline-flex items-center justify-center h-10 w-9 text-sm text-muted rounded-md transition-colors duration-200 hover:text-ink aria-pressed:bg-elevated aria-pressed:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="button" data-theme-value="dark" aria-pressed="true" aria-label="Dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
                 </div>
                 <a
@@ -285,7 +285,7 @@
             </div>
             <!-- Перемикач теми: кнопки з aria-pressed, логіка — js/theme.js -->
             <div class="hidden md:flex border p-0.5 rounded-ui border-line" role="group" aria-label="Color theme" data-theme-switch>
-              <button class="inline-flex items-center justify-center h-10 w-9 text-sm text-muted rounded-md max-lg:aria-pressed:hidden transition-colors duration-200 hover:text-ink aria-pressed:bg-elevated aria-pressed:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="button" data-theme-value="light" aria-pressed="false" aria-label="Light theme"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+              <button class="inline-flex items-center justify-center h-10 w-9 text-sm text-muted rounded-md max-lg:aria-pressed:hidden transition-colors duration-200 hover:text-ink aria-pressed:bg-elevated aria-pressed:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="button" data-theme-value="light" aria-pressed="false" aria-label="Light theme"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
               <button class="inline-flex items-center justify-center h-10 w-9 text-sm text-muted rounded-md max-lg:aria-pressed:hidden transition-colors duration-200 hover:text-ink aria-pressed:bg-elevated aria-pressed:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" type="button" data-theme-value="dark" aria-pressed="true" aria-label="Dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
             </div>
             <!-- CTA (SaaS): та сама Primary CTA Button, компактний розмір для шапки -->
