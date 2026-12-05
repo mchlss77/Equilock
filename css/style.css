@@ -592,28 +592,34 @@ body [class~="focus-within:shadow-card-hover"]:focus-within {
 }
 
 /* =========================================================
-   15. ТЕМА: ПІДСВІТКА ПОКАЗНИКІВ І СВІТЛИЙ БАНЕР HERO
-   Темна тема — числа під банером світяться кольором бренду (градієнт + м'яке сяйво).
-   Світла тема — замість темного банера показується hero-banner-light-*.webp
-   (світлий фон з розмитим фіолетовим градієнтом)
+   16. ТЕМА: ПІДСВІТКА ЦИФР HERO І БАНЕР ДЛЯ КОЖНОЇ ТЕМИ
+   Цифри — числа під банером (.stats-strip dd) і «Multisig 2-of-3» у картці (.hero-figure):
+   градієнт бренду + м'яке сяйво, окремі кольори для темної і світлої теми.
+   Банер — у розмітці два <img>: темний (.hero-banner-dark) і світлий (.hero-banner-light, атрибут hidden).
+   Навіть якщо цей файл не завантажився, видно лише темний банер — двох одночасно не буває
    ========================================================= */
-:root:not([data-theme="light"]) .stats-strip dd {
+.stats-strip dd,
+.hero-figure {
   color: rgb(var(--c-primary-text)); /* запасний колір, якщо background-clip: text не підтримується */
-  background: linear-gradient(135deg, #e0e7ff 0%, #a5b4fc 45%, #818cf8 100%);
+  background-image: linear-gradient(135deg, #e0e7ff 0%, #a5b4fc 45%, #818cf8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 12px rgba(129, 140, 248, 0.45));
 }
 
-.hero-banner-light {
-  display: none;
+/* Світла тема: темніші indigo → violet (найсвітліша точка #4F46E5 — 6.3:1 на білому) */
+:root[data-theme="light"] .stats-strip dd,
+:root[data-theme="light"] .hero-figure {
+  color: rgb(var(--c-primary-text));
+  background-image: linear-gradient(135deg, #3730a3 0%, #4f46e5 50%, #6d28d9 100%);
+  filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.3));
 }
 
 :root[data-theme="light"] .hero-banner-dark {
   display: none;
 }
 
-:root[data-theme="light"] .hero-banner-light {
+:root[data-theme="light"] .hero-banner-light[hidden] {
   display: block;
 }

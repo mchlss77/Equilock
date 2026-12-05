@@ -42,10 +42,10 @@
     <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
 
     <!-- Власні стилі -->
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=20261205">
     <!-- Tailwind CSS, зібраний локально з tailwind.config.js (замість Play CDN). Підключений після style.css —
          у тому ж порядку, в якому Play CDN вставляв свої стилі -->
-    <link rel="stylesheet" href="../css/tailwind.css">
+    <link rel="stylesheet" href="../css/tailwind.css?v=20261205">
 
     <!-- Мінімальний JS для шапки: кнопка мобільного меню (defer — після розбору HTML) -->
     <script src="../js/header.js" defer></script>
@@ -367,7 +367,7 @@
               height="960"
               fetchpriority="high">
             <!-- Світла тема: той самий банер на світлому фоні з розмитим фіолетовим градієнтом.
-                 Показ/приховування — css/style.css (розділ 15); loading="lazy" — у темній темі файл не завантажується -->
+                 Показ/приховування — css/style.css (розділ 16); hidden + loading="lazy" — у темній темі файл не показується і не завантажується -->
             <img
               class="hero-banner-light aspect-[4/3] object-cover w-full border rounded-card border-line"
               src="../assets/images/hero-banner-light-960.webp"
@@ -376,7 +376,8 @@
               alt="3D safe with a shield — a symbol of funds protected in escrow"
               width="960"
               height="960"
-              loading="lazy">
+              loading="lazy"
+              hidden>
             <!-- article: прозорий таймлайн угоди (текст — _materials/H1 H2 CTA Блок про нас.pdf). Заходить на фото від'ємним відступом — без absolute, лишається в потоці -->
             <article class="lift relative mx-4 sm:mx-5 -mt-[70px] px-4 py-3.5 rounded-card border border-line bg-surface shadow-float" aria-label="Transparent deal timeline">
               <div class="flex items-center justify-between gap-2 text-2xs">
@@ -386,7 +387,7 @@
                   In escrow
                 </p>
               </div>
-              <p class="mb-2.5 mt-1 font-mono text-[22px] font-bold">Multisig 2-of-3</p>
+              <p class="hero-figure mb-2.5 mt-1 font-mono text-[22px] font-bold">Multisig 2-of-3</p>
               <!-- ol: етапи угоди йдуть у визначеному порядку -->
               <ol class="grid grid-cols-3 gap-1.5 text-3xs text-muted">
                 <li class="border-t-[3px] pt-1.5 border-success">Locked</li>
