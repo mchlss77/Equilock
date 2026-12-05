@@ -358,7 +358,7 @@
                щоб не перебивав h1; на десктопі займає свою колонку повністю -->
           <div class="mx-auto w-full max-w-md lg:max-w-none">
             <img
-              class="aspect-[4/3] object-cover w-full border rounded-card border-line"
+              class="hero-banner-dark aspect-[4/3] object-cover w-full border rounded-card border-line"
               src="../assets/images/hero-banner-960.webp"
               srcset="../assets/images/hero-banner-640.webp 640w, ../assets/images/hero-banner-960.webp 960w, ../assets/images/hero-banner-1280.webp 1280w"
               sizes="(min-width: 480px) 448px, calc(100vw - 32px)"
@@ -366,6 +366,17 @@
               width="960"
               height="960"
               fetchpriority="high">
+            <!-- Світла тема: той самий банер на світлому фоні з розмитим фіолетовим градієнтом.
+                 Показ/приховування — css/style.css (розділ 15); loading="lazy" — у темній темі файл не завантажується -->
+            <img
+              class="hero-banner-light aspect-[4/3] object-cover w-full border rounded-card border-line"
+              src="../assets/images/hero-banner-light-960.webp"
+              srcset="../assets/images/hero-banner-light-640.webp 640w, ../assets/images/hero-banner-light-960.webp 960w, ../assets/images/hero-banner-light-1280.webp 1280w"
+              sizes="(min-width: 480px) 448px, calc(100vw - 32px)"
+              alt="3D safe with a shield — a symbol of funds protected in escrow"
+              width="960"
+              height="960"
+              loading="lazy">
             <!-- article: прозорий таймлайн угоди (текст — _materials/H1 H2 CTA Блок про нас.pdf). Заходить на фото від'ємним відступом — без absolute, лишається в потоці -->
             <article class="lift relative mx-4 sm:mx-5 -mt-[70px] px-4 py-3.5 rounded-card border border-line bg-surface shadow-float" aria-label="Transparent deal timeline">
               <div class="flex items-center justify-between gap-2 text-2xs">

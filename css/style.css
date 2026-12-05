@@ -590,3 +590,30 @@ body [class~="focus-within:shadow-card-hover"]:focus-within {
 .coin-ink {
   color: #0b0d11;
 }
+
+/* =========================================================
+   15. ТЕМА: ПІДСВІТКА ПОКАЗНИКІВ І СВІТЛИЙ БАНЕР HERO
+   Темна тема — числа під банером світяться кольором бренду (градієнт + м'яке сяйво).
+   Світла тема — замість темного банера показується hero-banner-light-*.webp
+   (світлий фон з розмитим фіолетовим градієнтом)
+   ========================================================= */
+:root:not([data-theme="light"]) .stats-strip dd {
+  color: rgb(var(--c-primary-text)); /* запасний колір, якщо background-clip: text не підтримується */
+  background: linear-gradient(135deg, #e0e7ff 0%, #a5b4fc 45%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(129, 140, 248, 0.45));
+}
+
+.hero-banner-light {
+  display: none;
+}
+
+:root[data-theme="light"] .hero-banner-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .hero-banner-light {
+  display: block;
+}
