@@ -1,5 +1,9 @@
 # EQUILOCK
 
+[![CI/CD](https://github.com/mchlss77/Equilock/actions/workflows/deploy.yml/badge.svg)](https://github.com/mchlss77/Equilock/actions/workflows/deploy.yml)
+
+**Живий сайт:** https://equilock-lovat.vercel.app
+
 **EQUILOCK** — escrow-платформа для безпечних P2P та OTC угод **USDT/UAH**. Кошти продавця блокуються на ескроу-рахунку й передаються покупцеві лише після того, як обидві сторони виконали умови угоди. Так жодна сторона не ризикує, що її ошукають.
 
 Це статичний вебсайт без бекенду. Обмін і статуси угод у ньому демонстраційні, а котирування криптовалют завантажуються наживо з CoinGecko API.
@@ -44,6 +48,8 @@
 ├── data.json           # Відгуки (uk/en) — завантажуються через fetch
 ├── src/                # Вхідний файл Tailwind
 ├── tests/              # Автотести для CI (node:test)
+├── report/             # Звіт до самостійної роботи (HTML, PDF, скріншоти)
+├── audit/              # Lighthouse-аудит і QA (ЛР №12)
 ├── tailwind.config.js  # Тема Tailwind: кольори-змінні, darkMode
 ├── .github/workflows/  # CI/CD: тести → деплой на Vercel
 └── assets/             # Шрифти, іконки, зображення, Font Awesome
@@ -87,14 +93,34 @@ npm test           # автотести з папки tests/
 
 Push у `main` запускає GitHub Actions (`.github/workflows/deploy.yml`): спершу job `test`, і лише якщо він пройшов — деплой на Vercel. Секрети (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`) зберігаються в GitHub Secrets, у коді їх немає.
 
-Живий сайт: https://equilock-lovat.vercel.app/
+## Опубліковані версії
 
-## Live Demo
-   - GitHub Pages: https://mchlss77.github.io/Equilock/
-   - Netlify: https://equilockexchng.netlify.app
+- **Vercel (основна, CI/CD):** https://equilock-lovat.vercel.app
+- GitHub Pages (ЛР №8): https://mchlss77.github.io/Equilock/
+- Netlify (ЛР №7–10): https://equilockexchng.netlify.app
+
+## ШІ-інструменти, використані в проєкті
+
+| Етап | Інструменти |
+|------|-------------|
+| Дослідження ринку, User Stories, карта сайту (ЛР №1) | Grok, Claude, ChatGPT |
+| Аналітика, тексти, SEO (ЛР №2) | NotebookLM, Gemini, Google Docs |
+| Логотип, іконки, hero-банер (ЛР №3) | Ideogram, SVGcode (векторизація) |
+| Wireframes, UI-кіт, макети (ЛР №4) | Relume, Figma |
+| Верстка, рефакторинг, тестування, CI/CD (ЛР №5–12, самостійна робота) | Claude Code у VS Code, Tailwind Play, StackBlitz, Chrome DevTools, Lighthouse |
+
+Промпти кожного етапу — у звітах лаб і в `prompt-log.md`; результати тестів — у `qa-log.md` і `audit/`.
+
+## Документація
+
+- `report/report.pdf` — звіт до самостійної роботи (джерело — `report/report.html`)
+- `report/task.md` — завдання самостійної роботи
+- `report/requirements-check.md` — перевірка вимог 1–14
+- `audit/AUDIT.md`, `audit/QA.md`, `audit/REPORT.md` — аудит Lighthouse, QA віджета, звіт ЛР №12
+- `prompt-log.md`, `qa-log.md` — журнали промптів і тестування
 
 ## Автор
 
-**Михайло Шарко**
-   Лабораторна робота №8 — Git, GitHub, деплой.
+**Шарко Михайло**, ст. гр. ПП-23, Національний університет «Львівська політехніка».
+Курс «Технології веб-розробки та дизайну», самостійна робота, 2026.
 
