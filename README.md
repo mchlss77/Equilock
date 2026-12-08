@@ -12,16 +12,22 @@
 - **Каталог криптовалют:** живі ціни в USD та UAH, зміна за 24 год, графіки за 7 днів, фільтри й пошук.
 - **Документація, FAQ, AML/KYC, умови використання та політика конфіденційності.**
 - **Дві мови:** українська (корінь сайту) та англійська (папка `en/`).
-- **Світла й темна теми** з перемикачем.
+- **Світла й темна теми** з перемикачем: варіант `dark:` Tailwind, вибір зберігається в `localStorage`.
+- **Калькулятор комісії угоди** на головній з перевіркою некоректного вводу.
+- **Відгуки з `data.json`**: завантаження через `fetch` + `async/await`, з обробкою помилок і кнопкою повтору.
+- **Контактна форма** з маскою телефону `+380 (XX) XXX-XX-XX` і валідацією полів через регулярні вирази.
+- **Vercel Web Analytics** і повні Open Graph мета-теги на кожній сторінці.
 - **Адаптивна верстка** для телефонів, планшетів і ПК.
 
 ## Технології
 
 - **HTML5:** семантична розмітка, ARIA-атрибути для доступності.
-- **CSS3:** [Tailwind CSS](https://tailwindcss.com/) (вже зібраний файл `css/tailwind.css`) і власні стилі в `css/style.css`.
+- **CSS3:** [Tailwind CSS](https://tailwindcss.com/) v3 (конфіг `tailwind.config.js`, вхідний файл `src/tailwind.input.css`, зібраний `css/tailwind.css`) і власні стилі в `css/style.css`.
 - **JavaScript:** чистий JS без фреймворків і без збирання.
 - **Шрифти й іконки:** Manrope, JetBrains Mono, Font Awesome. Усе підключено локально з папки `assets/`.
-- **Дані:** [CoinGecko API](https://www.coingecko.com/en/api) для котирувань.
+- **Дані:** [CoinGecko API](https://www.coingecko.com/en/api) для котирувань (публічний, без ключа), `data.json` для відгуків.
+- **Бібліотеки через CDN:** Swiper (слайдер), Fancybox (галерея/модальне вікно), Typed.js (ефект друку).
+- **CI/CD:** GitHub Actions — тести (`node:test`), перевірка актуальності CSS і деплой на Vercel.
 
 ## Структура проєкту
 
@@ -34,7 +40,12 @@
 ├── ...                 # Інші сторінки (about, docs, faq, contacts, terms, privacy, aml-kyc, thanks)
 ├── en/                 # Англійська версія сайту
 ├── css/                # tailwind.css, style.css
-├── js/                 # Скрипти (тема, шапка, каталог, тікер, статус, вбудований вміст)
+├── js/                 # Скрипти (тема, шапка, каталог, тікер, статус, калькулятор, відгуки, контактна форма)
+├── data.json           # Відгуки (uk/en) — завантажуються через fetch
+├── src/                # Вхідний файл Tailwind
+├── tests/              # Автотести для CI (node:test)
+├── tailwind.config.js  # Тема Tailwind: кольори-змінні, darkMode
+├── .github/workflows/  # CI/CD: тести → деплой на Vercel
 └── assets/             # Шрифти, іконки, зображення, Font Awesome
 ```
 
@@ -57,8 +68,28 @@ npx serve .
 Після цього відкрийте у браузері адресу `http://localhost:8000` (для `npx serve` — адресу, яку він покаже в терміналі).
 
 > Для живих котирувань потрібен інтернет. Без нього в каталозі замість цін будуть прочерки, решта сайту працює як звичайно.
+>
+> Відгуки на головній завантажуються з `data.json` через `fetch`, а браузер не дає робити `fetch` зі сторінки, відкритої як файл (`file://`). Тому для відгуків потрібен варіант 2 з локальним сервером.
 
-   ## Live Demo
+## Розробка
+
+Потрібен Node.js 20+.
+
+```bash
+npm install        # tailwindcss (лише для збирання CSS і тестів)
+npm run build:css  # src/tailwind.input.css → css/tailwind.css
+npm test           # автотести з папки tests/
+```
+
+Після зміни класів у HTML або JS треба перезібрати CSS: CI перевіряє, що `css/tailwind.css` актуальний.
+
+## Деплой
+
+Push у `main` запускає GitHub Actions (`.github/workflows/deploy.yml`): спершу job `test`, і лише якщо він пройшов — деплой на Vercel. Секрети (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`) зберігаються в GitHub Secrets, у коді їх немає.
+
+Живий сайт: https://equilock-lovat.vercel.app/
+
+## Live Demo
    - GitHub Pages: https://mchlss77.github.io/Equilock/
    - Netlify: https://equilockexchng.netlify.app
 
