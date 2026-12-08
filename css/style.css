@@ -595,8 +595,7 @@ body [class~="focus-within:shadow-card-hover"]:focus-within {
    16. ТЕМА: ПІДСВІТКА ЦИФР HERO І БАНЕР ДЛЯ КОЖНОЇ ТЕМИ
    Цифри — числа під банером (.stats-strip dd) і «Multisig 2-of-3» у картці (.hero-figure):
    градієнт бренду + м'яке сяйво, окремі кольори для темної і світлої теми.
-   Банер — у розмітці два <img>: темний (.hero-banner-dark) і світлий (.hero-banner-light, атрибут hidden).
-   Навіть якщо цей файл не завантажився, видно лише темний банер — двох одночасно не буває
+   Банери темної/світлої теми перемикаються класами dark: Tailwind у розмітці (hidden dark:block / dark:hidden)
    ========================================================= */
 .stats-strip dd,
 .hero-figure {
@@ -616,13 +615,6 @@ body [class~="focus-within:shadow-card-hover"]:focus-within {
   filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.3));
 }
 
-:root[data-theme="light"] .hero-banner-dark {
-  display: none;
-}
-
-:root[data-theme="light"] .hero-banner-light[hidden] {
-  display: block;
-}
 
 /* =========================================================
    17. ІКОНКА СВІТЛОЇ ТЕМИ (inline SVG сонця в [data-theme-value="light"])

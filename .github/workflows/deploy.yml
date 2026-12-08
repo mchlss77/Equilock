@@ -1,16 +1,20 @@
-# EQUILOCK — деплой у production на Vercel через Vercel CLI.
-# Запускається на кожен push у main. Автодеплой самого Vercel з Git вимкнено у vercel.json,
-# тож production оновлює лише цей workflow.
+# EQUILOCK — CI/CD: тести, потім деплой у production на Vercel через Vercel CLI.
+# Запускається на кожен push у main (і на pull request — лише тести, без деплою).
+# Автодеплой самого Vercel з Git вимкнено у vercel.json, тож production оновлює лише цей workflow.
+# Деплой стартує тільки якщо job test пройшов (needs: test) — зламаний код не потрапить на сайт.
 #
 # Потрібні секрети репозиторію (Settings → Secrets and variables → Actions):
 #   VERCEL_TOKEN      — токен з vercel.com/account/tokens
 #   VERCEL_ORG_ID     — "orgId" з .vercel/project.json (після `vercel link`)
 #   VERCEL_PROJECT_ID — "projectId" звідти ж
 
-name: Deploy to Vercel (production)
+name: CI/CD — test & deploy to Vercel
 
 on:
   push:
+    branches:
+      - main
+  pull_request:
     branches:
       - main
 
@@ -27,7 +31,35 @@ env:
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (tailwindcss)
+        run: npm ci
+
+      # tests/contact-form.test.js — regex-валідація і маска телефону;
+      # tests/site.test.js — сторінки, SEO/Open Graph, биті шляхи, data.json, пошук секретів
+      - name: Run tests
+        run: npm test
+
+      # css/tailwind.css має відповідати tailwind.config.js і розмітці: перезбираємо і порівнюємо
+      - name: Check that css/tailwind.css is up to date
+        run: |
+          npm run build:css
+          git diff --exit-code css/tailwind.css || (echo "::error::css/tailwind.css застарів — виконайте npm run build:css і закомітьте" && exit 1)
+
   deploy:
+    needs: test
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

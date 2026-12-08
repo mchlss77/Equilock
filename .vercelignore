@@ -1,0 +1,14 @@
+# Не публікувати на сайті: інструменти збирання й тести, документація для викладача, журнали
+node_modules
+package.json
+package-lock.json
+tailwind.config.js
+src
+tests
+qa-test.js
+audit
+report
+CLAUDE.md
+README.md
+prompt-log.md
+qa-log.md

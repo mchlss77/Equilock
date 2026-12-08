@@ -33,6 +33,10 @@
          і без блокуючого запиту); кнопки перемикача — js/theme.js з defer -->
     <script>try{document.documentElement.dataset.theme=localStorage.getItem("equilock-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
     <script src="../js/theme.js" defer></script>
+    <!-- Vercel Web Analytics: перегляди сторінок без cookies. Скрипт віддає сам Vercel (/_vercel/insights),
+         тож працює лише на задеплоєному сайті, коли Analytics увімкнено в налаштуваннях проєкту -->
+    <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+    <script src="/_vercel/insights/script.js" defer></script>
 
     <!-- Шрифти Manrope і JetBrains Mono — локально (assets/fonts, @font-face у css/tailwind.css).
          preload — основний шрифт для кирилиці, щоб текст швидше отримав фірмовий шрифт -->
@@ -42,10 +46,10 @@
     <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
 
     <!-- Власні стилі -->
-    <link rel="stylesheet" href="../css/style.css?v=20261205b">
+    <link rel="stylesheet" href="../css/style.css?v=20261208">
     <!-- Tailwind CSS, зібраний локально з tailwind.config.js (замість Play CDN). Підключений після style.css —
          у тому ж порядку, в якому Play CDN вставляв свої стилі -->
-    <link rel="stylesheet" href="../css/tailwind.css?v=20261205b">
+    <link rel="stylesheet" href="../css/tailwind.css?v=20261208">
 
     <!-- Мінімальний JS для шапки: кнопка мобільного меню (defer — після розбору HTML) -->
     <script src="../js/header.js" defer></script>
@@ -358,7 +362,7 @@
                щоб не перебивав h1; на десктопі займає свою колонку повністю -->
           <div class="mx-auto w-full max-w-md lg:max-w-none">
             <img
-              class="hero-banner-dark aspect-[4/3] object-cover w-full border rounded-card border-line"
+              class="hidden dark:block aspect-[4/3] object-cover w-full border rounded-card border-line"
               src="../assets/images/hero-banner-960.webp"
               srcset="../assets/images/hero-banner-640.webp 640w, ../assets/images/hero-banner-960.webp 960w, ../assets/images/hero-banner-1280.webp 1280w"
               sizes="(min-width: 480px) 448px, calc(100vw - 32px)"
@@ -367,19 +371,18 @@
               height="960"
               fetchpriority="high">
             <!-- Світла тема: той самий банер на світлому фоні з розмитим фіолетовим градієнтом.
-                 Показ/приховування — css/style.css (розділ 16); hidden + loading="lazy" — у темній темі файл не показується і не завантажується -->
+                 Перемикання — варіант dark: Tailwind (tailwind.config.js → darkMode): темний банер «hidden dark:block», світлий «dark:hidden»; loading="lazy" — прихований банер не завантажується -->
             <img
-              class="hero-banner-light aspect-[4/3] object-cover w-full border rounded-card border-line"
+              class="dark:hidden aspect-[4/3] object-cover w-full border rounded-card border-line"
               src="../assets/images/hero-banner-light-960.webp"
               srcset="../assets/images/hero-banner-light-640.webp 640w, ../assets/images/hero-banner-light-960.webp 960w, ../assets/images/hero-banner-light-1280.webp 1280w"
               sizes="(min-width: 480px) 448px, calc(100vw - 32px)"
               alt="3D safe with a shield — a symbol of funds protected in escrow"
               width="960"
               height="960"
-              loading="lazy"
-              hidden>
+              loading="lazy">
             <!-- article: прозорий таймлайн угоди (текст — _materials/H1 H2 CTA Блок про нас.pdf). Заходить на фото від'ємним відступом — без absolute, лишається в потоці -->
-            <article class="lift relative mx-4 sm:mx-5 -mt-[70px] px-4 py-3.5 rounded-card border border-line bg-surface shadow-float" aria-label="Transparent deal timeline">
+            <article class="lift relative mx-4 sm:mx-5 -mt-[70px] px-4 py-3.5 rounded-card border border-line bg-surface shadow-soft dark:shadow-float" aria-label="Transparent deal timeline">
               <div class="flex items-center justify-between gap-2 text-2xs">
                 <p class="font-mono text-muted">Transparent timeline</p>
                 <p class="inline-flex items-center gap-1 border px-2.5 py-1 whitespace-nowrap text-xs font-normal text-primary-light rounded-full border-primary/40 bg-primary/10">
@@ -1124,94 +1127,11 @@
           <p class="mb-2 font-mono text-2xs uppercase tracking-caps text-primary-light">Reviews</p>
           <h2 class="mb-3 text-2xl font-bold leading-tight md:text-3xl lg:text-4xl" id="reviews-title">What traders say</h2>
 
-          <!-- figure + blockquote + figcaption: цитата та її автор.
-               Зірки приховані від читачів екрана, натомість озвучується текстова оцінка -->
-          <ul class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 mt-6">
-            <li>
-              <figure class="flex flex-col h-full p-5 text-sm rounded-card border border-line bg-surface transition duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-xs text-primary">
-                    <span class="inline-flex gap-0.5" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
-                    <span class="sr-only">Rating: 5 out of 5</span>
-                  </p>
-                </div>
-                <blockquote class="flex-1 mb-4 mt-2.5">
-                  <p>
-                    “I used to work through Telegram guarantors and lost money twice. Here I see every deal status and know the USDT is locked until I pay.”
-                  </p>
-                </blockquote>
-                <figcaption class="flex items-end justify-between gap-3 border-t pt-3 border-line">
-                  <div>
-                    <p class="font-semibold">Andrii K.</p>
-                    <p class="text-xs text-muted">P2P trader, Kyiv</p>
-                  </div>
-                  <div class="text-right">
-                    <p class="text-xs text-muted">
-                      <i class="fa-solid fa-shield-halved text-success" aria-hidden="true"></i>
-                      Protected
-                    </p>
-                    <p class="font-mono text-success">18 400 USDT</p>
-                  </div>
-                </figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="flex flex-col h-full p-5 text-sm rounded-card border border-line bg-surface transition duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-xs text-primary">
-                    <span class="inline-flex gap-0.5" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
-                    <span class="sr-only">Rating: 5 out of 5</span>
-                  </p>
-                </div>
-                <blockquote class="flex-1 mb-4 mt-2.5">
-                  <p>
-                    “A rate lock with a timer is exactly what was missing. No more ‘the rate changed, pay extra’. The release came a minute after confirmation.”
-                  </p>
-                </blockquote>
-                <figcaption class="flex items-end justify-between gap-3 border-t pt-3 border-line">
-                  <div>
-                    <p class="font-semibold">Olena V.</p>
-                    <p class="text-xs text-muted">OTC client, Lviv</p>
-                  </div>
-                  <div class="text-right">
-                    <p class="text-xs text-muted">
-                      <i class="fa-solid fa-shield-halved text-success" aria-hidden="true"></i>
-                      Protected
-                    </p>
-                    <p class="font-mono text-success">42 000 USDT</p>
-                  </div>
-                </figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure class="flex flex-col h-full p-5 text-sm rounded-card border border-line bg-surface transition duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-xs text-primary">
-                    <span class="inline-flex gap-0.5" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
-                    <span class="sr-only">Rating: 5 out of 5</span>
-                  </p>
-                </div>
-                <blockquote class="flex-1 mb-4 mt-2.5">
-                  <p>
-                    “Once a counterparty tried to pay from someone else's card — the system blocked it right away. Arbitration sorted it out in a couple of hours and the funds came back.”
-                  </p>
-                </blockquote>
-                <figcaption class="flex items-end justify-between gap-3 border-t pt-3 border-line">
-                  <div>
-                    <p class="font-semibold">Maksym T.</p>
-                    <p class="text-xs text-muted">Merchant, Odesa</p>
-                  </div>
-                  <div class="text-right">
-                    <p class="text-xs text-muted">
-                      <i class="fa-solid fa-shield-halved text-success" aria-hidden="true"></i>
-                      Protected
-                    </p>
-                    <p class="font-mono text-success">7 250 USDT</p>
-                  </div>
-                </figcaption>
-              </figure>
-            </li>
-          </ul>
+          <!-- Відгуки — з data.json (fetch + async/await у js/reviews.js). Кожен відгук: figure + blockquote + figcaption.
+               Поки дані вантажаться — aria-busy і текст статусу; при помилці — повідомлення і кнопка «Спробувати ще» -->
+          <ul class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 mt-6" data-reviews data-reviews-src="../data.json" aria-busy="true"></ul>
+          <p class="mt-6 text-sm text-muted" role="status" data-reviews-status>Loading reviews…</p>
+          <noscript><p class="mt-6 text-sm text-muted">Reviews are shown with JavaScript.</p></noscript>
         </div>
       </section>
 

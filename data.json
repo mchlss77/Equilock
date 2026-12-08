@@ -1,0 +1,49 @@
+{
+  "reviews": [
+    {
+      "id": "andrii-k",
+      "rating": 5,
+      "protectedUsdt": 18400,
+      "uk": {
+        "name": "Андрій К.",
+        "role": "P2P-трейдер, Київ",
+        "text": "Раніше працював через Telegram-гарантів і двічі втрачав гроші. Тут бачу кожен статус угоди і знаю, що USDT заблоковані до моєї оплати."
+      },
+      "en": {
+        "name": "Andrii K.",
+        "role": "P2P trader, Kyiv",
+        "text": "I used to work through Telegram guarantors and lost money twice. Here I see every deal status and know the USDT is locked until I pay."
+      }
+    },
+    {
+      "id": "olena-v",
+      "rating": 5,
+      "protectedUsdt": 42000,
+      "uk": {
+        "name": "Олена В.",
+        "role": "OTC-клієнт, Львів",
+        "text": "Фіксація курсу за таймером — це те, чого бракувало. Жодних «курс змінився, доплатіть». Реліз прийшов через хвилину після підтвердження."
+      },
+      "en": {
+        "name": "Olena V.",
+        "role": "OTC client, Lviv",
+        "text": "A rate lock with a timer is exactly what was missing. No more ‘the rate changed, pay extra’. The release came a minute after confirmation."
+      }
+    },
+    {
+      "id": "maksym-t",
+      "rating": 5,
+      "protectedUsdt": 7250,
+      "uk": {
+        "name": "Максим Т.",
+        "role": "Мерчант, Одеса",
+        "text": "Одного разу контрагент спробував оплатити з чужої картки — система одразу заблокувала. Арбітраж розібрався за пару годин, кошти повернулись."
+      },
+      "en": {
+        "name": "Maksym T.",
+        "role": "Merchant, Odesa",
+        "text": "Once a counterparty tried to pay from someone else's card — the system blocked it right away. Arbitration sorted it out in a couple of hours and the funds came back."
+      }
+    }
+  ]
+}
